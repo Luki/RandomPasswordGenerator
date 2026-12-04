@@ -1,43 +1,84 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="Contact Custom Password Generator with questions or feedback about the password generator and website.">
-        <link rel="stylesheet" href="style.css?v=20260903">
-        <link rel="canonical" href="https://www.custompasswordgenerator.org/Contact_US.html">
-        <title>Contact Custom Password Generator | Contact Us</title>
-        <!-- Favicon -->
-    	<link rel="icon" type="image/png" sizes="16x16" href="generator_logo.png">
-    	<link rel="icon" type="image/png" sizes="32x32" href="generator_logo.png">
-    	<link rel="icon" type="image/png" sizes="48x48" href="generator_logo.png">
-    	<link rel="icon" type="image/png" sizes="64x64" href="generator_logo.png">
-    	<link rel="icon" type="image/png" sizes="96x96" href="generator_logo.png">
-    	<link rel="icon" type="image/png" sizes="128x128" href="generator_logo.png">
-    	<link rel="icon" type="image/png" sizes="192x192" href="generator_logo.png">
-    	<link rel="icon" type="image/png" sizes="256x256" href="generator_logo.png">
-    	<link rel="icon" type="image/png" sizes="512x512" href="generator_logo.png">
-    
-    	<!-- Apple devices -->
-    	<link rel="apple-touch-icon" sizes="180x180" href="generator_logo.png">
-    </head>
-    <body>
-            <main class="page-shell">
-            <nav class="site-nav" aria-label="Primary">
-                <a href="/">Home</a>
-                <a href="/password_tester.html">Password Tester</a>
-                <a href="/how_to_create_strong_passwords.html">Strong Password Guide</a>
-                <a href="/Privacy_Policy.html">Privacy Policy</a>
-                <a href="/About_Us.html">About</a>
-            </nav>
-            <header class="hero">
-                <h1>Contact Us</h1>
-                <p>If you have any questions or feedback, please reach out to us:<br>Email: <a class="contact-link" href="mailto:unis20133@gmail.com">Email Custom Password Generator</a></p>
-                <p>Or just copy our email address and send us a message directly from your email client.</p>
-                <button class="copy-btn" type="button" style="padding: 0.5rem;" onclick="navigator.clipboard.writeText('unis20133@gmail.com').then(() => alert('Email address copied successfully'))">Copy Email</button>
-            </header>
-
-            <a class="back-btn" href="/">Back to Home</a>
-            </main>
-    </body>
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Contact Custom Password Generator with questions, feedback, privacy concerns, or reports about the website.">
+	<link rel="stylesheet" href="style.css?v=20261027-2">
+	<link rel="canonical" href="https://www.custompasswordgenerator.org/Contact_US.html">
+	<title>Contact Custom Password Generator</title>
+	<link rel="icon" type="image/png" href="generator_logo.png">
+	<link rel="apple-touch-icon" sizes="180x180" href="generator_logo.png">
+</head>
+<body>
+	<main class="page-shell">
+		<nav class="site-nav" aria-label="Primary">
+			<a href="/">Home</a>
+			<a href="/password_tester.html">Password Tester</a>
+			<a href="/how_to_create_strong_passwords.html">Strong Password Guide</a>
+			<a href="/Privacy_Policy.html">Privacy Policy</a>
+			<a href="/terms_of_service.html">Terms of Service</a>
+			<a href="/About_Us.html">About</a>
+		</nav>
+		<header class="hero">
+			<h1>Contact Us</h1>
+			<p>Have a question, found a bug, or have feedback about Custom Password Generator? You can contact us by email.</p>
+		</header>
+		<section class="about">
+			<h2>Email</h2>
+			<p><a id="contact-email" class="contact-link" href="mailto:unis20133@gmail.com">unis20133@gmail.com</a></p>
+			<p>You can use the email link to open your email application or use the Copy Email button to copy the address.</p>
+			<button class="copy-btn" id="copy-email" type="button">Copy Email</button>
+			<p id="copy-email-status" class="status" role="status" aria-live="polite"></p>
+		</section>
+		<section class="about">
+			<h2>What can you contact us about?</h2>
+			<ul>
+				<li>Reporting a technical problem with the password generator or tester.</li>
+				<li>Suggesting an improvement to the website.</li>
+				<li>Asking a question about how the tools work.</li>
+				<li>Raising a concern about website privacy or content accuracy.</li>
+			</ul>
+			<p><strong>Security reminder:</strong> Please <span class="highlight">do not email passwords, passphrases, account credentials, or other sensitive authentication information</span>. We will never ask for this information.</p>
+		</section>
+		<a class="back-btn" href="/">Back to Home</a>
+	</main>
+	<script>
+		(() => {
+			const email = "unis20133@gmail.com";
+			const button = document.getElementById("copy-email");
+			const status = document.getElementById("copy-email-status");
+			const updateStatus = (message, isError = false) => {
+				status.textContent = message;
+				status.classList.toggle("error", isError);
+			};
+			const fallbackCopy = () => {
+				const temporaryInput = document.createElement("textarea");
+				temporaryInput.value = email;
+				temporaryInput.setAttribute("readonly", "");
+				temporaryInput.style.position = "fixed";
+				temporaryInput.style.opacity = "0";
+				document.body.appendChild(temporaryInput);
+				temporaryInput.select();
+				const copied = document.execCommand("copy");
+				temporaryInput.remove();
+				if (!copied) {
+					throw new Error("Copy command was unavailable.");
+				}
+			};
+			button.addEventListener("click", async () => {
+				try {
+					if (navigator.clipboard && window.isSecureContext) {
+						await navigator.clipboard.writeText(email);
+					} else {
+						fallbackCopy();
+					}
+					updateStatus("Email address copied to the clipboard.");
+				} catch (error) {
+					updateStatus("Clipboard access is unavailable. Select and copy the email address instead.", true);
+				}
+			});
+		})();
+	</script>
+</body>
 </html>
