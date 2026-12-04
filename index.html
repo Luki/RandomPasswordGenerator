@@ -11,7 +11,7 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="style.css?v=20260903">
+	<link rel="stylesheet" href="style.css?v=20261027-5">
 	<!-- Favicon -->
 	<link rel="icon" type="image/png" sizes="16x16" href="generator_logo.png">
 	<link rel="icon" type="image/png" sizes="32x32" href="generator_logo.png">
@@ -33,80 +33,455 @@
 			<a href="/password_tester.html">Password Tester</a>
 			<a href="/how_to_create_strong_passwords.html">Strong Password Guide</a>
 			<a href="/Privacy_Policy.html">Privacy Policy</a>
+			<a href="/terms_of_service.html">Terms of Service</a>
 			<a href="/About_Us.html">About</a>
 			<a href="/Contact_US.html">Contact</a>
 		</nav>
 		<header class="hero">
 			<p class="eyebrow">Secure · Expressive · Instant</p>
 			<h1>Random Password Generator</h1>
-			<p>Toggle exactly which character families should appear, set your length, and let secure Python code mix the
-				perfect combination using cryptographically strong randomness.</p>
-			<p><span style="color: var(--danger); font-weight: 500;">WARNING:</span> <span style="color: var(--accent);">Make sure to copy your password before navigating away or refreshing the page, as it will not be saved!</span></p>
+			<p>Choose a length and the character groups to allow, then generate a fresh random password in your browser.</p>
+			<p><span style="color: var(--danger); font-weight: 500;">WARNING:</span> <span class="highlight">Copy your password before navigating away or refreshing the page</span>; it will not be saved.</p>
 		</header>
 
-		<section id="password-generator" class="card" aria-label="Password generator">
-			<div class="display-row">
-				<input id="password-output" type="text" placeholder="Click generate" readonly>
-				<button class="copy-btn" id="copy-btn" py-click="copy_password">Copy</button>
+		<section id="password-generator" class="card" aria-labelledby="generator-heading">
+			<div class="generator-mode" role="group" aria-label="Generator type">
+				<button class="mode-button" id="password-mode-button" type="button" aria-pressed="true">Password Generator</button>
+				<button class="mode-button" id="passphrase-mode-button" type="button" aria-pressed="false">Passphrase Generator</button>
 			</div>
+			<h2 class="generator-heading" id="generator-heading">Generate a Password</h2>
+			<p class="generator-intro" id="generator-mode-description">Choose a length and the character groups to include, then create a fresh random password.</p>
 
-			<label class="length" for="length">Length <span id="length-value">18</span></label>
-			<input id="length" type="range" min="4" max="64" value="18"
-				oninput="document.getElementById('length-value').textContent=this.value">
+			<section id="password-generator-controls" aria-label="Password generator controls">
+				<div class="display-row">
+					<div class="output-with-action">
+						<input id="password-output" type="password" placeholder="Click generate" readonly aria-label="Generated password">
+						<button class="icon-button visibility-toggle" id="toggle-password-output-visibility" type="button" aria-controls="password-output" aria-pressed="false" aria-label="Show generated password" title="Show generated password">
+							<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"></path><circle cx="12" cy="12" r="2.75"></circle></svg>
+						</button>
+					</div>
+					<button class="copy-btn" id="copy-btn" type="button" py-click="copy_password">Copy</button>
+				</div>
 
-			<div class="toggle-grid">
-				<label class="toggle">
-					<input id="lowercase" type="checkbox" checked>
-					<strong>Lowercase</strong>
-				</label>
-				<label class="toggle">
-					<input id="uppercase" type="checkbox" checked>
-					<strong>Uppercase</strong>
-				</label>
-				<label class="toggle">
-					<input id="numbers" type="checkbox" checked>
-					<strong>Numbers</strong>
-				</label>
-				<label class="toggle">
-					<input id="symbols" type="checkbox">
-					<strong>Symbols</strong>
-				</label>
-			</div>
+				<label class="length" for="length">Length <span id="length-value">18</span></label>
+				<input id="length" type="range" min="4" max="64" value="18"
+					oninput="document.getElementById('length-value').textContent=this.value">
 
-			<div class="actions">
-				<p id="status" class="status">Ready when you are.</p>
-				<button class="primary" py-click="generate_password">Generate</button>
-			</div>
+				<div class="toggle-grid">
+					<label class="toggle">
+						<input id="lowercase" type="checkbox" checked>
+						<strong>Lowercase</strong>
+					</label>
+					<label class="toggle">
+						<input id="uppercase" type="checkbox" checked>
+						<strong>Uppercase</strong>
+					</label>
+					<label class="toggle">
+						<input id="numbers" type="checkbox" checked>
+						<strong>Numbers</strong>
+					</label>
+					<label class="toggle">
+						<input id="symbols" type="checkbox">
+						<strong>Symbols</strong>
+					</label>
+				</div>
+
+				<div class="actions">
+					<p id="status" class="status" role="status" aria-live="polite">Ready when you are.</p>
+					<button class="primary" type="button" py-click="generate_password">Generate</button>
+				</div>
+			</section>
+
+			<section id="passphrase-generator-controls" hidden aria-label="Passphrase generator controls">
+				<div class="display-row">
+					<div class="output-with-action">
+						<input id="passphrase-output" type="password" placeholder="Generate a passphrase" readonly aria-label="Generated passphrase">
+						<button class="icon-button visibility-toggle" id="toggle-passphrase-output-visibility" type="button" aria-controls="passphrase-output" aria-pressed="false" aria-label="Show generated passphrase" title="Show generated passphrase">
+							<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"></path><circle cx="12" cy="12" r="2.75"></circle></svg>
+						</button>
+					</div>
+					<button class="copy-btn" id="copy-passphrase-btn" type="button">Copy</button>
+				</div>
+
+				<label class="length" for="passphrase-word-count">Words <span id="passphrase-word-count-value">6</span></label>
+				<input id="passphrase-word-count" type="range" min="3" max="10" value="6">
+
+				<span class="tester-label" id="separator-label">Separator</span>
+				<details class="separator-select" id="passphrase-separator">
+					<summary aria-labelledby="separator-label separator-selected">
+						<span id="separator-selected">Spaces</span>
+						<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg>
+					</summary>
+					<fieldset class="separator-options">
+						<legend class="separator-legend">Separator</legend>
+						<label><input type="radio" name="passphrase-separator" value=" " checked><span>Spaces</span></label>
+						<label><input type="radio" name="passphrase-separator" value="-"><span>Hyphens</span></label>
+					</fieldset>
+				</details>
+
+				<label class="tester-label" for="passphrase-source">Optional phrase to remix</label>
+				<div class="input-with-action">
+					<input id="passphrase-source" class="tester-input" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Leave blank for a fully random passphrase">
+					<button class="icon-button visibility-toggle" id="toggle-passphrase-source-visibility" type="button" aria-controls="passphrase-source" aria-pressed="false" aria-label="Show optional phrase" title="Show optional phrase">
+						<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"></path><circle cx="12" cy="12" r="2.75"></circle></svg>
+					</button>
+				</div>
+				<p class="generator-note">Optional: the first normalized words from a supplied phrase are used in order. When two or more are used, <span class="highlight">about half are replaced with random EFF words</span>; random words fill any remaining positions. For a <span class="highlight">fully random passphrase</span>, leave this field blank. Submitted source text is processed locally and cleared after generation.</p>
+				<p id="passphrase-entropy" class="generator-note">Idealized entropy: about 77.5 bits for six independent selections from 7,776 words. This applies only to a fully random selection process.</p>
+
+				<div class="generator-actions">
+					<button class="secondary-button" id="clear-passphrase-source" type="button">Clear phrase</button>
+					<p id="passphrase-status" class="status" role="status" aria-live="polite">Ready to generate a passphrase.</p>
+					<button class="primary" id="generate-passphrase" type="button">Generate Passphrase</button>
+				</div>
+			</section>
 		</section>
 
 		<section class="home-tools" aria-label="Password tools">
-			<p>Already have a password? Use the tester to see how its length, character variety, and common patterns affect the result.</p>
+			<p>Already have a password or passphrase? Use the tester to review its <span class="highlight">length or word count and common patterns</span>.</p>
 			<div class="tool-links">
-				<a class="tool-link" href="/password_tester.html">Test Your Password Strength</a>
+				<a class="tool-link" href="/password_tester.html">Test Password or Passphrase Strength</a>
 				<a class="tool-link" href="/how_to_create_strong_passwords.html">Learn How to Create a Strong Password</a>
 			</div>
 		</section>
 
-		<section class="home-content" aria-label="Using a random password generator">
+		<section id="password-generator-information" class="home-content" aria-label="Using a random password generator">
 			<section class="home-content-section">
 				<h2>Why Use a Random Password Generator?</h2>
-				<p>Passwords based on names, birthdays, familiar words, or patterns can be easier to predict, and people often reuse them across accounts. A random generator offers a <span class="highlight">practical, easy and secure way to create a less predictable password</span>. Use a <span class="highlight">different password for each account</span> so a password exposed in one service's data breach is less likely to put another account at risk.</p>
+				<p>Reusing a password can expose more than one account if a service suffers a breach. Passwords based on names, birthdays, familiar words, or predictable patterns can also be easier to guess. A random generator helps create a less predictable password; use a <span class="highlight">different password for every account</span> so one exposed password is less likely to affect another account.</p>
 			</section>
 			<section class="home-content-section">
 				<h2>Choose Length and Character Types</h2>
-				<p>Use the length slider to choose 4–64 characters, then enable or disable lowercase letters, uppercase letters, numbers, and symbols. A longer password and a <span class="highlight">larger character set allow more possible combinations</span>. Check the service's own length limits and character rules before using a generated password.</p>
+				<p>Use the length slider to choose 4–64 characters, then enable or disable lowercase letters, uppercase letters, numbers, and symbols. Generate creates a new password and Copy requests that your browser place the displayed value on the clipboard. <span class="highlight">Longer random passwords</span> are generally harder to guess than very short ones. Individual websites can impose their own length and character restrictions.</p>
 			</section>
 			<section class="home-content-section">
 				<h2>How This Generator Works</h2>
-				<p>After you choose the length and character types, select Generate. The Python code <span class="highlight">uses <code>secrets.choice</code></span> to draw each character from the combined set of enabled characters. This means a selected type is allowed but is not guaranteed to appear in every result. Select at least one character type; use <span class="highlight">Copy to place the displayed password on the clipboard</span> when your browser permits it. <span style="color: var(--danger); font-weight: 500;">The password will not be saved by the generator.</span></p>
+				<p>First, choose a length and one or more character groups. The program combines the permitted characters, then uses Python's <span class="highlight"><code>secrets.choice</code></span> or the browser's secure random number generator to select each character. <span class="highlight">Cryptographically secure randomness</span> makes results difficult to predict. A selected group is allowed, but is not guaranteed to appear in every result. The password appears in the browser for you to copy and store safely; the application <span class="highlight">does not save it in persistent browser storage</span>.</p>
 			</section>
 			<section class="home-content-section">
-				<h2>Use Generated Passwords Responsibly</h2>
-				<p>Use a <span class="highlight">unique password for each account and store it in a reputable password manager</span>. Do not share passwords, and follow the service's security and account-recovery guidance, including extra protections such as multi-factor authentication when available. A strong password helps, but cannot protect an account from every threat.</p>
+				<h2>Use Password Tools Safely</h2>
+				<p><span class="highlight">Store unique passwords in a reputable password manager</span> instead of relying on memory or reuse. A password generator cannot protect an account from every attack, and a strong password does not replace <span class="highlight">multi-factor authentication or passkeys</span> where available. Strength estimates are only guidance, not proof that a password is unguessable. <span class="highlight">Avoid entering a real, currently used password into any online tester.</span></p>
+			</section>
+		</section>
+
+		<section id="passphrase-generator-information" class="home-content" aria-label="Using a passphrase generator" hidden>
+			<section class="home-content-section">
+				<h2>Why Use a Passphrase Generator?</h2>
+				<p>A passphrase can be easier to type and remember when it uses <span class="highlight">several independently selected, unrelated words</span>. Familiar sayings, lyrics, personal information, and predictable word sequences are easier to anticipate, so use a fully random result for important accounts.</p>
+			</section>
+			<section class="home-content-section">
+				<h2>How Phrase Remixing Works</h2>
+				<p>Enter an optional phrase to use its first normalized words as a starting point. With two or more supplied words, the generator <span class="highlight">keeps some words and randomly replaces about half</span>; it then adds random EFF words until the selected word count is reached. The supplied words stay in order, and the source field is cleared after generation.</p>
+			</section>
+			<section class="home-content-section">
+				<h2>Randomness and Entropy</h2>
+				<p>Leave the optional phrase blank to generate independent random selections from this site's 7,776-word list. The displayed idealized entropy applies <span class="highlight">only to that fully random process</span>. A remixed phrase includes user-chosen material, so its randomness and entropy cannot be established by the generator.</p>
+			</section>
+			<section class="home-content-section">
+				<h2>Use Passphrases Safely</h2>
+				<p>Use a <span class="highlight">unique passphrase for every account</span> and store it in a reputable password manager. Enable MFA or passkeys where available. Do not enter a real, currently used passphrase into a tester unless you understand and accept the risks.</p>
+			</section>
+		</section>
+
+		<section id="password-generator-faq" class="home-content" aria-label="Password generator frequently asked questions">
+			<section class="home-content-section">
+				<h2>Frequently Asked Questions</h2>
+				<h3>How long should a randomly generated password be?</h3>
+				<p>Choose the <span class="highlight">longest random password the account accepts</span>. The generator supports 4–64 characters, but very short passwords provide less protection than longer random ones.</p>
+				<h3>Are generated passwords stored by this website?</h3>
+				<p>The generator displays the result in your browser and <span class="highlight">does not save it in persistent browser storage</span>. Copy it before refreshing or leaving the page, then store it safely.</p>
+			</section>
+			<section class="home-content-section">
+				<h3>Is the generator using secure randomness?</h3>
+				<p>Yes. The generator uses Python's <code>secrets.choice</code> or the browser's secure random number generator for security-sensitive random selections.</p>
+				<h3>Why use a different password for every account?</h3>
+				<p><span class="highlight">Unique passwords help contain the damage</span> when a password is exposed by one service. A password manager makes this practical.</p>
+				<h3>Is a password-strength score a guarantee?</h3>
+				<p>No. A score reflects the checks implemented by a tester; it <span class="highlight">cannot guarantee security</span> or predict a universal cracking time.</p>
+			</section>
+		</section>
+
+		<section id="passphrase-generator-faq" class="home-content" aria-label="Passphrase generator frequently asked questions" hidden>
+			<section class="home-content-section">
+				<h2>Passphrase Generator FAQ</h2>
+				<h3>What happens to an entered phrase?</h3>
+				<p>The generator uses the first normalized words up to the selected count. When it uses two or more words, it keeps some and <span class="highlight">replaces about half with random EFF words</span>, then adds random words if more are needed.</p>
+				<h3>What if I enter fewer words than I selected?</h3>
+				<p>The remaining positions are filled with random EFF words, so the result always has the selected word count.</p>
+				<h3>What if I enter more words than I selected?</h3>
+				<p>Only the first normalized words up to the selected count are used for that result.</p>
+			</section>
+			<section class="home-content-section">
+				<h3>Is a remixed phrase fully random?</h3>
+				<p>No. It retains some user-supplied words, so the idealized entropy shown for a fully random passphrase does not apply. Leave the input blank for <span class="highlight">fully random word selections</span>.</p>
+				<h3>Are generated passphrases stored?</h3>
+				<p>The generator displays the result in your browser and <span class="highlight">does not save it in persistent browser storage</span>. Copy it before refreshing or leaving the page, then store it safely.</p>
+				<h3>Can a passphrase tester prove it is secure?</h3>
+				<p>No. The tester can review word count and predictable patterns, but it <span class="highlight">cannot establish whether a phrase was randomly selected</span> or guarantee security.</p>
 			</section>
 		</section>
 	</main>
 
+	<script src="passphrase.js"></script>
+	<script>
+		(() => {
+			const passwordModeButton = document.getElementById("password-mode-button");
+			const passphraseModeButton = document.getElementById("passphrase-mode-button");
+			const passwordControls = document.getElementById("password-generator-controls");
+			const passphraseControls = document.getElementById("passphrase-generator-controls");
+			const generatorHeading = document.getElementById("generator-heading");
+			const generatorDescription = document.getElementById("generator-mode-description");
+			const passwordOutput = document.getElementById("password-output");
+			const passphraseOutput = document.getElementById("passphrase-output");
+			const passphraseSource = document.getElementById("passphrase-source");
+			const passphraseWordCount = document.getElementById("passphrase-word-count");
+			const passphraseWordCountValue = document.getElementById("passphrase-word-count-value");
+			const passphraseSeparator = document.getElementById("passphrase-separator");
+			const passphraseStatus = document.getElementById("passphrase-status");
+			const passphraseEntropy = document.getElementById("passphrase-entropy");
+			const passwordStatus = document.getElementById("status");
+			const passwordGeneratorInformation = document.getElementById("password-generator-information");
+			const passphraseGeneratorInformation = document.getElementById("passphrase-generator-information");
+			const passwordGeneratorFaq = document.getElementById("password-generator-faq");
+			const passphraseGeneratorFaq = document.getElementById("passphrase-generator-faq");
+			const passwordGenerateButton = document.querySelector('.primary[py-click="generate_password"]');
+			const passwordCopyButton = document.getElementById("copy-btn");
+
+			function createVisibilityIcon(isVisible) {
+				const namespace = "http://www.w3.org/2000/svg";
+				const svg = document.createElementNS(namespace, "svg");
+				svg.setAttribute("viewBox", "0 0 24 24");
+				svg.setAttribute("aria-hidden", "true");
+				svg.setAttribute("focusable", "false");
+				const paths = isVisible
+					? ["m3 3 18 18", "M10.6 10.6a2 2 0 0 0 2.8 2.8", "M9.9 4.2A10.7 10.7 0 0 1 12 4c6.5 0 10 8 10 8a18.6 18.6 0 0 1-3.3 4.2", "M6.7 6.7C3.9 8.5 2 12 2 12s3.5 8 10 8a10.7 10.7 0 0 0 3.3-.5"]
+					: ["M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"];
+				for (const pathData of paths) {
+					const path = document.createElementNS(namespace, "path");
+					path.setAttribute("d", pathData);
+					svg.appendChild(path);
+				}
+				if (!isVisible) {
+					const circle = document.createElementNS(namespace, "circle");
+					circle.setAttribute("cx", "12");
+					circle.setAttribute("cy", "12");
+					circle.setAttribute("r", "2.75");
+					svg.appendChild(circle);
+				}
+				return svg;
+			}
+
+			function setInputVisibility(input, button, label) {
+				const wasVisible = input.type === "text";
+				const selectionStart = input.selectionStart;
+				const selectionEnd = input.selectionEnd;
+				input.type = wasVisible ? "password" : "text";
+				const isVisible = !wasVisible;
+				button.replaceChildren(createVisibilityIcon(isVisible));
+				button.setAttribute("aria-pressed", String(isVisible));
+				button.setAttribute("aria-label", `${isVisible ? "Hide" : "Show"} ${label}`);
+				button.setAttribute("title", `${isVisible ? "Hide" : "Show"} ${label}`);
+				input.focus();
+				if (selectionStart !== null && selectionEnd !== null) {
+					input.setSelectionRange(selectionStart, selectionEnd);
+				}
+			}
+
+			function concealInput(input, button, label) {
+				if (input.type === "text") {
+					input.type = "password";
+				}
+				button.replaceChildren(createVisibilityIcon(false));
+				button.setAttribute("aria-pressed", "false");
+				button.setAttribute("aria-label", `Show ${label}`);
+				button.setAttribute("title", `Show ${label}`);
+			}
+
+			function updatePassphraseEntropy() {
+				const wordCount = Number(passphraseWordCount.value);
+				passphraseWordCountValue.textContent = String(wordCount);
+				const bits = window.PassphraseTools.getIdealizedEntropy(wordCount).toFixed(1);
+				const sourceWordCount = window.PassphraseTools.tokenizePhrase(passphraseSource.value).length;
+				passphraseEntropy.textContent = sourceWordCount
+					? `Fully random option: about ${bits} idealized bits for ${wordCount} independent selections from 7,776 words. This estimate does not apply to a remixed phrase.`
+					: `Idealized entropy: about ${bits} bits for ${wordCount} independent selections from 7,776 words. This applies only to a fully random selection process.`;
+			}
+
+			function setPassphraseStatus(message, isError = false) {
+				passphraseStatus.textContent = message;
+				passphraseStatus.classList.toggle("error", isError);
+			}
+
+			function updatePasswordStatus(message, isError = false) {
+				passwordStatus.textContent = message;
+				passwordStatus.classList.toggle("error", isError);
+			}
+
+			function generatePasswordFallback() {
+				const pools = [];
+				if (document.getElementById("lowercase").checked) pools.push("abcdefghijklmnopqrstuvwxyz");
+				if (document.getElementById("uppercase").checked) pools.push("ABCDEFGHIJKLMNOPQRSTUVWXYZ");
+				if (document.getElementById("numbers").checked) pools.push("0123456789");
+				if (document.getElementById("symbols").checked) pools.push("!@#$%^&*()-_=+[]{};:,.?/|");
+				if (!pools.length) {
+					passwordOutput.value = "";
+					updatePasswordStatus("Select at least one character type.", true);
+					return;
+				}
+
+				const alphabet = pools.join("");
+				const length = Number(document.getElementById("length").value);
+				let password = "";
+				try {
+					for (let index = 0; index < length; index += 1) {
+						password += alphabet[window.PassphraseTools.getSecureRandomInteger(alphabet.length)];
+					}
+				} catch (error) {
+					updatePasswordStatus("Secure random number generation is unavailable in this browser.", true);
+					return;
+				}
+				passwordOutput.value = password;
+				updatePasswordStatus("Fresh password generated.");
+			}
+
+			async function copyPasswordFallback() {
+				if (!passwordOutput.value) {
+					updatePasswordStatus("Generate a password before copying.", true);
+					return;
+				}
+				try {
+					await navigator.clipboard.writeText(passwordOutput.value);
+					updatePasswordStatus("Password copied to clipboard.");
+				} catch (error) {
+					updatePasswordStatus("Clipboard is unavailable in this browser.", true);
+				}
+			}
+
+			function resetPassphraseFields() {
+				passphraseOutput.value = "";
+				passphraseSource.value = "";
+				concealInput(passphraseOutput, document.getElementById("toggle-passphrase-output-visibility"), "generated passphrase");
+				concealInput(passphraseSource, document.getElementById("toggle-passphrase-source-visibility"), "optional phrase");
+				setPassphraseStatus("Ready to generate a passphrase.");
+			}
+
+			function setGeneratorMode(mode) {
+				const usePassphrase = mode === "passphrase";
+				passphraseSeparator.open = false;
+				passwordControls.hidden = usePassphrase;
+				passphraseControls.hidden = !usePassphrase;
+				passwordModeButton.setAttribute("aria-pressed", String(!usePassphrase));
+				passphraseModeButton.setAttribute("aria-pressed", String(usePassphrase));
+				passwordGeneratorInformation.hidden = usePassphrase;
+				passphraseGeneratorInformation.hidden = !usePassphrase;
+				passwordGeneratorFaq.hidden = usePassphrase;
+				passphraseGeneratorFaq.hidden = !usePassphrase;
+				generatorHeading.textContent = usePassphrase ? "Generate a Passphrase" : "Generate a Password";
+				generatorDescription.textContent = usePassphrase
+					? "Choose a word count and separator, then generate a fully random passphrase or remix supplied words with random EFF words."
+					: "Choose a length and the character groups to include, then create a fresh random password.";
+				passwordOutput.value = "";
+				concealInput(passwordOutput, document.getElementById("toggle-password-output-visibility"), "generated password");
+				passwordStatus.textContent = "Ready when you are.";
+				passwordStatus.classList.remove("error");
+				resetPassphraseFields();
+			}
+
+			async function generatePassphrase() {
+				const sourcePhrase = passphraseSource.value;
+				const hadSourcePhrase = Boolean(sourcePhrase.trim());
+				setPassphraseStatus("Generating a passphrase locally...");
+				try {
+					const result = await window.PassphraseTools.generatePassphrase(
+						Number(passphraseWordCount.value),
+						passphraseSeparator.querySelector('input[name="passphrase-separator"]:checked').value,
+						sourcePhrase,
+					);
+					passphraseOutput.value = result.value;
+					if (hadSourcePhrase) {
+						passphraseSource.value = "";
+						if (result.usedSourceTokenCount) {
+							const changes = [];
+							if (result.retainedWordCount) changes.push(`${result.retainedWordCount} supplied word${result.retainedWordCount === 1 ? "" : "s"} retained`);
+							if (result.replacedWordCount) changes.push(`${result.replacedWordCount} replaced with random EFF word${result.replacedWordCount === 1 ? "" : "s"}`);
+							if (result.supplementedWordCount) changes.push(`${result.supplementedWordCount} random word${result.supplementedWordCount === 1 ? "" : "s"} added`);
+							setPassphraseStatus(`Passphrase generated locally from the first ${result.usedSourceTokenCount} supplied word${result.usedSourceTokenCount === 1 ? "" : "s"}: ${changes.join(", ")}. The optional phrase was cleared.`);
+						} else {
+							setPassphraseStatus("No usable words were found in the optional phrase, so a fully random passphrase was generated locally. The optional phrase was cleared.");
+						}
+					} else {
+						setPassphraseStatus(`Fully random passphrase generated locally from ${result.wordCount} independent EFF words.`);
+					}
+					updatePassphraseEntropy();
+				} catch (error) {
+					passphraseOutput.value = "";
+					setPassphraseStatus("Passphrase generation is unavailable. Check that the local word list is available, then try again.", true);
+				}
+			}
+
+			async function copyPassphrase() {
+				if (!passphraseOutput.value) {
+					setPassphraseStatus("Generate a passphrase before copying.", true);
+					return;
+				}
+				try {
+					await navigator.clipboard.writeText(passphraseOutput.value);
+					setPassphraseStatus("Passphrase copied to clipboard.");
+				} catch (error) {
+					setPassphraseStatus("Clipboard is unavailable in this browser.", true);
+				}
+			}
+
+			passwordModeButton.addEventListener("click", () => setGeneratorMode("password"));
+			passphraseModeButton.addEventListener("click", () => setGeneratorMode("passphrase"));
+			passphraseSeparator.addEventListener("change", event => {
+				document.getElementById("separator-selected").textContent = event.target.nextElementSibling.textContent;
+				passphraseSeparator.open = false;
+				passphraseSeparator.querySelector("summary").focus();
+			});
+			passphraseSeparator.addEventListener("keydown", event => {
+				if (event.key === "Escape" && passphraseSeparator.open) {
+					event.preventDefault();
+					passphraseSeparator.open = false;
+					passphraseSeparator.querySelector("summary").focus();
+				}
+			});
+			passphraseSeparator.addEventListener("focusout", event => {
+				if (event.relatedTarget && !passphraseSeparator.contains(event.relatedTarget)) {
+					passphraseSeparator.open = false;
+				}
+			});
+			document.addEventListener("click", event => {
+				if (!passphraseSeparator.contains(event.target)) {
+					passphraseSeparator.open = false;
+				}
+			});
+			document.getElementById("toggle-password-output-visibility").addEventListener("click", event => setInputVisibility(passwordOutput, event.currentTarget, "generated password"));
+			document.getElementById("toggle-passphrase-output-visibility").addEventListener("click", event => setInputVisibility(passphraseOutput, event.currentTarget, "generated passphrase"));
+			document.getElementById("toggle-passphrase-source-visibility").addEventListener("click", event => setInputVisibility(passphraseSource, event.currentTarget, "optional phrase"));
+			passphraseWordCount.addEventListener("input", updatePassphraseEntropy);
+			passphraseSource.addEventListener("input", updatePassphraseEntropy);
+			document.getElementById("generate-passphrase").addEventListener("click", generatePassphrase);
+			document.getElementById("copy-passphrase-btn").addEventListener("click", copyPassphrase);
+			passwordGenerateButton.addEventListener("click", () => {
+				const previousOutput = passwordOutput.value;
+				const previousStatus = passwordStatus.textContent;
+				// Preserve the existing PyScript handler when it responds to the same click.
+				window.setTimeout(() => {
+					if (passwordOutput.value === previousOutput && passwordStatus.textContent === previousStatus) {
+						generatePasswordFallback();
+					}
+				}, 0);
+			});
+			passwordCopyButton.addEventListener("click", copyPasswordFallback);
+			document.getElementById("clear-passphrase-source").addEventListener("click", () => {
+				passphraseSource.value = "";
+				concealInput(passphraseSource, document.getElementById("toggle-passphrase-source-visibility"), "optional phrase");
+				setPassphraseStatus("Optional phrase cleared.");
+			});
+			updatePassphraseEntropy();
+		})();
+	</script>
 	<script type="module" src="https://pyscript.net/releases/2024.8.1/core.js"></script>
 	<py-config>
 		packages = []
